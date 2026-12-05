@@ -25,7 +25,7 @@ Píšeš, skládáš a opravuješ skutečné HTML, CSS, JavaScript, Python, PHP 
 
 ## O projektu
 
-Programming Games je sada deseti výukových her, které vznikly jako projekt do předmětu **4ITE PHR – EduGame**. Osm her učí vždy jeden jazyk nebo jedno téma a úkoly se v nich řeší **psaním skutečného kódu**: napíšeš kód, spustíš ho a hra ti hned ukáže výsledek, pochválí, co se povedlo, a česky vysvětlí, co opravit. Dvě nejnovější hry procvičují pět jazyků najednou – v **Zámku Polyglot** skládáš rozsypaný kód, v **Lovcích bugů** hledáš a opravuješ chyby. U každé úrovně ve všech deseti hrách je karta **🧰 Co můžeš použít** se vším, co k jejímu splnění potřebuješ.
+Programming Games je sada deseti výukových her, které vznikly jako školní projekt do předmětu **4ITE PHR – EduGame**. Osm her učí vždy jeden jazyk nebo jedno téma a úkoly se v nich řeší **psaním skutečného kódu**: napíšeš kód, spustíš ho a hra ti hned ukáže výsledek, pochválí, co se povedlo, a česky vysvětlí, co opravit. Dvě nejnovější hry procvičují pět jazyků najednou – v **Zámku Polyglot** skládáš rozsypaný kód, v **Lovcích bugů** hledáš a opravuješ chyby. U každé úrovně ve všech deseti hrách je karta **🧰 Co můžeš použít** se vším, co k jejímu splnění potřebuješ.
 
 | | |
 |---|---|
