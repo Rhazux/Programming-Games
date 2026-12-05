@@ -618,3 +618,25 @@ pre.code.small { margin: 0; padding: .35rem .6rem; font-size: .88rem; border: 0;
 .st-chapter p { margin: .3rem 0 0; line-height: 1.55; }
 .st-chapter .pill { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
 .hb-lessons { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+/* ---------- Co můžeš použít (toolbox) ---------- */
+.toolbox { margin: .7rem 0 .2rem; border: 1px solid rgba(127,127,127,.45); border-radius: var(--radius-sm); background: rgba(127,127,127,.08); color: inherit; }
+.toolbox > summary { cursor: pointer; padding: .55rem .8rem; font-weight: 800; color: var(--ink); list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .5rem; color: inherit; }
+.toolbox > summary::-webkit-details-marker { display: none; }
+.toolbox > summary::after { content: '▾'; margin-left: auto; transition: transform .2s; }
+.toolbox:not([open]) > summary::after { transform: rotate(-90deg); }
+.toolbox > summary small { font-weight: 500; font-size: .85rem; }
+.toolbox > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: var(--radius-sm); }
+.tb-body { padding: 0 .8rem .7rem; max-height: 320px; overflow: auto; }
+.tb-lang { margin: .5rem 0 .3rem; font-size: .9rem; color: inherit; }
+.tb-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .4rem; }
+.tb-list li { display: grid; gap: .15rem; padding: .4rem .55rem; border-radius: 8px; background: rgba(127,127,127,.1); border: 1px solid rgba(127,127,127,.3); animation: tbIn .35s both; }
+.tb-list li:nth-child(n+2) { animation-delay: .03s; } .tb-list li:nth-child(n+5) { animation-delay: .08s; } .tb-list li:nth-child(n+9) { animation-delay: .13s; }
+.toolbox code.tb-k { font-weight: 800; font-size: .95rem; justify-self: start; color: inherit; background: rgba(127,127,127,.2); }
+.tb-d { font-size: .9rem; color: inherit; line-height: 1.35; }
+.toolbox code.tb-ex { font-size: .82rem; color: inherit; font-style: italic; background: transparent; padding: 0; white-space: pre-wrap; word-break: break-word; }
+.tb-game { margin: .5rem 0 0; font-size: .9rem; color: inherit; }
+.toolbox .tb-game code { margin-right: .2rem; color: inherit; background: rgba(127,127,127,.2); }
+@keyframes tbIn { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .tb-list li { animation: none; } .toolbox > summary::after { transition: none; } }
+@media (max-width: 720px) { .tb-list { grid-template-columns: 1fr; } .tb-body { max-height: none; } }

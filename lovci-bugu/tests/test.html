@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><title>Lovci bugů – testy</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;background:#0d1612;color:#eefaf0;margin:2rem}.ok{color:#a6ecb4}.bad{color:#ffa3c4}h1{margin-top:0}li{margin:.15rem 0}</style></head>
+<body><h1>Lovci bugů – kontrola zakázek</h1><p id="sum"></p><ul id="out"></ul>
+<script src="../js/toolbox.js"></script><script src="../js/levels.js"></script>
+<script>
+const out = [], t = (ok, msg) => out.push([ok, msg]);
+const norm = (s, lang) => (lang === 'python' ? Math.floor(s.match(/^ */)[0].length / 4) : 0) + '|' + s.replace(/\s+/g, '').replace(/'/g, '"');
+JOBS.forEach(j => {
+  const n = `Zakázka ${j.id} (${j.lang})`;
+  t(!!LANGS[j.lang], `${n}: známý jazyk`);
+  t(j.bugs.length === 3, `${n}: 3 bugy`);
+  j.bugs.forEach((b, k) => {
+    const m = `${n}, bug ${k + 1}`;
+    t(b.bad >= 0 && b.bad < b.code.length, `${m}: chybný řádek existuje`);
+    t(b.fix.length >= 1 && b.fix.every(f => norm(f, j.lang) !== norm(b.code[b.bad], j.lang)), `${m}: oprava se liší od chyby`);
+    t(b.code.filter((l, i) => i !== b.bad).every(l => !b.fix.some(f => norm(f, j.lang) === norm(l, j.lang))), `${m}: oprava nekoliduje s jiným řádkem`);
+    t(b.why.length > 20 && b.hint.length > 10, `${m}: vysvětlení a nápověda`);
+  });
+  Object.entries(j.tools).forEach(([lang, keys]) => keys.forEach(k => t(!!(ToolboxDict[lang] || {})[k], `${n}: „Co můžeš použít“ zná ${lang} ${k}`)));
+});
+const per = {}; JOBS.forEach(j => { per[j.lang] = (per[j.lang] || 0) + 1; });
+t(Object.keys(per).length === 5 && Object.values(per).every(v => v === 2), 'Každý z 5 jazyků má 2 zakázky');
+const bad = out.filter(o => !o[0]).length;
+document.getElementById('sum').innerHTML = `<b class="${bad ? 'bad' : 'ok'}">${out.length - bad}/${out.length} kontrol v pořádku</b>`;
+document.getElementById('out').innerHTML = out.map(([ok, m]) => `<li class="${ok ? 'ok' : 'bad'}">${ok ? '✔' : '✘'} ${m.replace(/</g, '&lt;')}</li>`).join('');
+window.__result = { total: out.length, failed: bad };
+</script></body></html>

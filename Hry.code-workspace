@@ -107,6 +107,30 @@
         "file": "${workspaceFolder:Hry}/noc-v-galerii/tests/test.html"
       },
       {
+        "name": "🏰 Zámek Polyglot",
+        "type": "chrome",
+        "request": "launch",
+        "file": "${workspaceFolder:Hry}/zamek-polyglot/index.html"
+      },
+      {
+        "name": "🧪 Zámek Polyglot – testy",
+        "type": "chrome",
+        "request": "launch",
+        "file": "${workspaceFolder:Hry}/zamek-polyglot/tests/test.html"
+      },
+      {
+        "name": "🪲 Lovci bugů",
+        "type": "chrome",
+        "request": "launch",
+        "file": "${workspaceFolder:Hry}/lovci-bugu/index.html"
+      },
+      {
+        "name": "🧪 Lovci bugů – testy",
+        "type": "chrome",
+        "request": "launch",
+        "file": "${workspaceFolder:Hry}/lovci-bugu/tests/test.html"
+      },
+      {
         "name": "📄 Otevřít právě otevřený HTML soubor",
         "type": "chrome",
         "request": "launch",

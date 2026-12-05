@@ -1,0 +1,161 @@
+/* Zámek Polyglot – noční zámek, pochodně, zlaté kování */
+@font-face { font-family: "Crimson Zamek"; src: url("../fonts/crimson-bold.woff") format("woff"); font-weight: 700; font-display: swap; }
+
+:root {
+  --display: "Crimson Zamek", "Crimson Text", Georgia, serif;
+  --display-weight: 700;
+  --display-track: .01em;
+
+  --bg: #13141f;
+  --ink: #f4efe4;
+  --ink2: #e3dccd;
+  --muted: #cfc6b4;
+  --line: #34364c;
+  --frame: #4a4560;
+  --card: #1c1e2e;
+  --soft: #262839;
+  --btn: #262839;
+  --btn-ink: #f4efe4;
+  --topbar: rgba(12, 13, 20, .94);
+  --input: #0f1019;
+
+  --accent: #e9b44c;
+  --accent-ink: #1a1306;
+  --accent-soft: rgba(233, 180, 76, .25);
+  --primary: #e9b44c;
+  --primary-ink: #1a1306;
+  --primary-line: #f6d38a;
+  --go: #e9b44c;
+  --go-ink: #1a1306;
+  --go-line: #f6d38a;
+  --good: #9fe0b0;
+  --good-ink: #0c2414;
+  --good-soft: rgba(159, 224, 176, .1);
+  --bad: #ffa69a;
+  --bad-soft: rgba(255, 166, 154, .1);
+  --warn: #f5c95a;
+  --star: #f6c544;
+  --star-off: #8d8aa6;
+  --pill-bg: rgba(233, 180, 76, .14);
+  --pill-ink: #f6d38a;
+  --pill-line: rgba(233, 180, 76, .45);
+  --focus: #f6d38a;
+  --hint-bg: rgba(245, 201, 90, .1);
+  --scrim: rgba(6, 6, 12, .78);
+
+  --radius: 14px;
+  --radius-sm: 9px;
+  --lift: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 14px 34px rgba(0, 0, 0, .4);
+  --code-bg: #0d0e17;
+  --code-line: #2a2c40;
+  --code-bg-inline: rgba(233, 180, 76, .16);
+  --code-ink: #f1ece2;
+  --tk-tag: #ff9fb4; --tk-attr: #ffd27a; --tk-str: #b8f0a0; --tk-kw: #d6b4ff; --tk-num: #ffc08a; --tk-com: #a9a6c0;
+  --tk-prop: #8fd8ff; --tk-val: #ffd27a; --tk-sel: #ff9fb4; --tk-fn: #8fd8ff; --tk-op: #f4efe4; --tk-var: #ffc8e0; --tk-builtin: #8fd8ff;
+}
+
+body {
+  background:
+    radial-gradient(1200px 500px at 50% -200px, rgba(233, 180, 76, .13), transparent 70%),
+    repeating-linear-gradient(0deg, transparent 0 46px, rgba(255, 255, 255, .025) 46px 48px),
+    repeating-linear-gradient(90deg, transparent 0 94px, rgba(255, 255, 255, .02) 94px 96px),
+    var(--bg);
+  background-attachment: fixed;
+}
+.brand-text { font-family: var(--display); font-size: 1.3rem; }
+
+/* ---------- úvod ---------- */
+.castle { width: 100%; max-width: 460px; justify-self: center; filter: drop-shadow(0 20px 40px rgba(0, 0, 0, .5)); }
+.castle .flame { transform-origin: center bottom; animation: flame 1.2s ease-in-out infinite alternate; }
+.castle .win { animation: glow 3s ease-in-out infinite alternate; }
+@keyframes flame { to { transform: scale(1.12, .9) skewX(4deg); } }
+@keyframes glow { to { opacity: .55; } }
+.lang-row { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.lang-row li { padding: .3rem .7rem; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--pill-line); color: var(--pill-ink); font-weight: 800; font-size: .92rem; }
+
+/* ---------- mapa ---------- */
+.floor { margin-bottom: 1.6rem; }
+.floor .rooms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.room-btn { display: flex; gap: .9rem; align-items: center; width: 100%; text-align: left; font: inherit; color: var(--ink); cursor: pointer; background: var(--card); border: 1px solid var(--frame); border-radius: var(--radius); padding: .9rem 1rem; transition: transform .15s, border-color .15s; }
+.room-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--accent); }
+.room-btn:disabled { cursor: not-allowed; opacity: 1; color: var(--muted); }
+.room-btn .door { flex: none; width: 46px; height: 60px; border-radius: 23px 23px 4px 4px; background: linear-gradient(#7a4a1f, #5a3412); border: 2px solid #b8925a; display: grid; place-items: center; font-size: 1.2rem; }
+.room-btn.done .door { background: linear-gradient(#e9b44c, #b98323); }
+.room-btn:disabled .door { background: #2b2c3d; border-color: #555672; }
+.room-btn b { display: block; font-size: 1.05rem; }
+.room-btn small { color: var(--muted); font-weight: 600; }
+.room-btn .rs { margin-left: auto; color: var(--star-off); letter-spacing: .08em; white-space: nowrap; }
+.room-btn .rs .on { color: var(--star); }
+
+/* ---------- místnost ---------- */
+.lvl { max-width: 1280px; margin: 0 auto; padding: 1rem 1.1rem 3rem; }
+.lvl-head { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: .9rem; }
+.lvl-head .num { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 900 1.25rem var(--font); }
+.lvl-head h1 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.3rem); }
+.lvl-head .where { color: var(--muted); font-weight: 700; font-size: .92rem; }
+.lvl-head .goals { margin-left: auto; }
+.lvl-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 1rem; align-items: start; }
+.story { font-style: italic; color: var(--ink2); border-left: 3px solid var(--accent); padding-left: .8rem; }
+.task { font-size: 1.08rem; font-weight: 600; }
+.task b { color: var(--accent-text, var(--accent)); }
+.outbox { background: var(--code-bg); border: 1px solid var(--code-line); border-radius: var(--radius-sm); padding: .6rem .8rem; font: 600 .95rem/1.5 var(--mono); white-space: pre-wrap; color: var(--good); margin: .3rem 0 .6rem; }
+.outbox-h { font-weight: 800; font-size: .92rem; color: var(--ink2); margin-top: .6rem; }
+.brief-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+.hints { display: grid; gap: .5rem; margin-top: .7rem; }
+
+.puzzle { display: grid; gap: .8rem; }
+.pz-h { display: flex; align-items: center; gap: .5rem; margin: 0 0 .4rem; font-weight: 800; }
+.pz-h small { color: var(--muted); font-weight: 600; }
+.pool { display: flex; flex-wrap: wrap; gap: .45rem; min-height: 3rem; padding: .6rem; border: 2px dashed var(--frame); border-radius: var(--radius-sm); background: rgba(0, 0, 0, .18); }
+.pool:empty::before { content: 'Všechny dílky jsou v zámku.'; color: var(--muted); font-weight: 600; padding: .3rem; }
+.tile { font: 600 .95rem/1.35 var(--mono); color: var(--code-ink); background: #2a2c42; border: 1px solid #4b4e6e; border-bottom-width: 3px; border-radius: 8px; padding: .4rem .65rem; cursor: pointer; text-align: left; white-space: pre-wrap; word-break: break-word; max-width: 100%; transition: transform .12s, border-color .12s, background .12s; }
+.tile:hover { transform: translateY(-2px); border-color: var(--accent); }
+.tile:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.tile.fly { animation: fly .25s ease-out; }
+@keyframes fly { from { transform: scale(.85); opacity: .3; } }
+
+.lock { position: relative; border-radius: var(--radius); background: var(--code-bg); border: 2px solid #8a6a2c; box-shadow: inset 0 0 0 4px rgba(233, 180, 76, .08); overflow: hidden; }
+.lock ol { list-style: none; margin: 0; padding: .5rem 0; counter-reset: ln; min-height: 12rem; }
+.lock ol:empty::before { content: 'Klikni na dílek nahoře – přesune se sem. Pořadí měníš šipkami ↑ ↓ nebo přetažením.'; display: block; padding: 1.2rem; color: var(--muted); font-weight: 600; }
+.lock li { counter-increment: ln; display: flex; align-items: center; gap: .3rem; padding: .12rem .4rem .12rem 0; border-left: 3px solid transparent; }
+.lock li::before { content: counter(ln); width: 2.4rem; text-align: right; padding-right: .6rem; color: #aeabc8; font: .85rem var(--mono); flex: none; }
+.lock li.drag-over { border-left-color: var(--accent); background: rgba(233, 180, 76, .08); }
+.lock li.wrong { background: rgba(255, 166, 154, .14); border-left-color: var(--bad); animation: shake .35s; }
+.lock li.right { border-left-color: var(--good); }
+.lock .code-l { flex: 1; min-width: 0; font: 600 .98rem/1.6 var(--mono); color: var(--code-ink); white-space: pre; overflow: hidden; text-overflow: ellipsis; cursor: grab; background: none; border: 0; text-align: left; padding: 0; }
+.lock .code-l:focus-visible { outline: 2px solid var(--focus); }
+.lock .ctl { display: flex; gap: .15rem; flex: none; }
+.lock .ctl button { width: 1.9rem; height: 1.9rem; border-radius: 6px; border: 1px solid #4b4e6e; background: #23253a; color: var(--ink); cursor: pointer; font-size: .85rem; line-height: 1; }
+.lock .ctl button:hover { border-color: var(--accent); }
+.lock .ctl button:focus-visible { outline: 2px solid var(--focus); }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* dveře, které se při odemčení rozevřou přes zámek */
+.lock .doors { position: absolute; inset: 0; display: flex; pointer-events: none; perspective: 900px; visibility: hidden; }
+.lock .doors i { flex: 1; background: repeating-linear-gradient(90deg, #6b3f17 0 18px, #5a3412 18px 20px); border: 3px solid #b8925a; transform-origin: left center; }
+.lock .doors i + i { transform-origin: right center; }
+.lock.open .doors { visibility: visible; animation: doorsVanish 1.6s forwards; }
+.lock.open .doors i { animation: swingL 1.2s .15s ease-in forwards; }
+.lock.open .doors i + i { animation-name: swingR; }
+@keyframes swingL { from { transform: rotateY(0); } to { transform: rotateY(-100deg); } }
+@keyframes swingR { from { transform: rotateY(0); } to { transform: rotateY(100deg); } }
+@keyframes doorsVanish { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+.lock .keyhole { position: absolute; right: .8rem; bottom: .6rem; font-size: 1.6rem; opacity: .9; }
+.lock.open .keyhole { animation: turn .6s ease-in-out; }
+@keyframes turn { to { transform: rotate(90deg); } }
+
+.runbar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.preview { width: 100%; height: 220px; border: 0; border-radius: var(--radius-sm); background: #fff; }
+.console-out { background: var(--code-bg); border: 1px solid var(--code-line); border-radius: var(--radius-sm); padding: .6rem .8rem; font: 600 .95rem/1.5 var(--mono); color: var(--code-ink); white-space: pre-wrap; min-height: 3rem; }
+.console-out .prompt { color: var(--muted); }
+.decoy-note { margin: .4rem 0 0; font-size: .95rem; }
+
+.final-card { text-align: center; }
+.final-card .big { font-size: 4rem; }
+
+@media (max-width: 980px) { .lvl-grid { grid-template-columns: 1fr; } .floor .rooms { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .lock .code-l { font-size: .86rem; } .lock li::before { width: 1.7rem; padding-right: .35rem; } .tile { font-size: .86rem; } .lock .ctl button { width: 1.7rem; height: 1.7rem; } }
+@media (prefers-reduced-motion: reduce) { .castle .flame, .castle .win, .lock.open .doors, .lock.open .doors i, .tile.fly, .lock li.wrong { animation: none !important; } .lock.open .doors { visibility: hidden; } }
+.skip-link { position: absolute; left: -9999px; top: .5rem; z-index: 100; background: var(--accent); color: var(--accent-ink); padding: .5rem .9rem; border-radius: 8px; font-weight: 800; }
+.skip-link:focus { left: .5rem; }
+#lvlTitle:focus:not(:focus-visible) { outline: none; }

@@ -384,6 +384,7 @@
             <p class="story">${esc(l.story)}</p>
             <p class="bonus-line"><span class="bl-star" aria-hidden="true">★</span> <b>Úsporné CSS:</b> stačí ${l.maxDecl} ${declNom(l.maxDecl)}. Deklarace je jeden řádek <code>vlastnost: hodnota;</code>. <span class="bs-state" id="declState" aria-live="polite"></span></p>
           </div>
+          ${window.Toolbox ? Toolbox.html({ css: l.solution }) : ''}
           <div class="brief-actions">
             <button class="btn small" id="lessonBtn" title="Vlastnost z levelu na příkladu, který si můžeš hned vyzkoušet">📖 Lekce</button>
             <button class="btn small" id="hintBtn"></button>

@@ -401,6 +401,7 @@
               <ul class="reqs" id="reqs"></ul>
               <h2 class="panel-h wish-h">🎁 Přání navíc <small>+${kc(wishBonus(o))}</small></h2>
               <ul class="reqs" id="wish"></ul>
+              ${window.Toolbox ? Toolbox.html(o.solution) : ''}
               <div class="brief-actions">
                 <button class="btn small" id="lessonBtn" title="Nová věc z HTML nebo JavaScriptu na živém příkladu">📖 Lekce</button>
                 <button class="btn small" id="hintBtn"></button>

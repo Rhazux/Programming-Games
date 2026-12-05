@@ -581,6 +581,7 @@
             <ul class="rules" aria-label="Stanice a recepty">${chips.join('')}</ul>
             <p class="bonus-line"><span class="bl-star" aria-hidden="true">★</span> <b>Bonus navíc:</b> ${md(l.bonus.text)}</p>
           </div>
+          ${window.Toolbox ? Toolbox.html({ js: l.solution }) : ''}
           <div class="brief-actions">
             <button class="btn small" id="briefBtn">📣 Briefing</button>
             <button class="btn small" id="lessonBtn" title="Nová věc z async JavaScriptu na příkladu s časovou osou">📖 Lekce</button>

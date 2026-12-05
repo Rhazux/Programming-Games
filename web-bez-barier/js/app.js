@@ -459,6 +459,7 @@
             <p class="task">${md(l.task)}</p>
             <p class="bonus-line"><span class="bl-star" aria-hidden="true">★</span> <b>Bonus navíc:</b> ${md(l.bonus.text)}</p>
           </div>
+          ${window.Toolbox ? Toolbox.html(Object.fromEntries(Object.entries(l.fix || {}).map(([k, ps]) => { const s = ps.map(p => p[1]).join('\n'); return [k, k === 'css' && !s.includes('{') ? '*{' + s + '}' : s]; }))) : ''}
           <div class="brief-actions">
             <button class="btn small" id="briefBtn">💬 Briefing</button>
             <button class="btn small" id="lessonBtn" title="Nová věc o přístupnosti na živém příkladu i s tím, co přečte čtečka">📖 Lekce</button>

@@ -361,6 +361,7 @@
                 <pre class="code sig">${Highlight(sig, 'python')}</pre>
                 <p class="bonus-line"><span class="bl-star" aria-hidden="true">★</span> <b>Bonus navíc:</b> ${md(m.bonus.text)}</p>
               </div>
+              ${window.Toolbox ? Toolbox.html({ python: m.solution }) : ''}
               <div class="brief-actions">
                 <button class="btn small" id="lessonBtn" title="Nová věc z Pythonu na příkladu, který si můžeš hned spustit">📖 Lekce</button>
                 <button class="btn small" id="hintBtn"></button>

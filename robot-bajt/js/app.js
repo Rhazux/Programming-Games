@@ -471,6 +471,9 @@
     if (!snips.dataset.bound) { snips.dataset.bound = '1'; snips.addEventListener('toggle', () => write('robotBajt.snips', snips.open)); }
     $('#lvlStory').textContent = level.story;
     $('#lvlTask').innerHTML = Lesson.md(level.task);
+    let tools = $('#lvlTools');
+    if (!tools) { tools = document.createElement('div'); tools.id = 'lvlTools'; $('#lvlTask').after(tools); }
+    tools.innerHTML = window.Toolbox ? Toolbox.html({ bajt: level.solution }) : '';
     $('#hintBox').innerHTML = '';
     $('#hintBtn').textContent = `💡 Nápověda (${level.hints.length})`;
     $('#hintBtn').disabled = false;

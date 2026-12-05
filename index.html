@@ -16,6 +16,8 @@
     @font-face { font-family: "Adventor Orel"; src: url("autopilot-orel/fonts/adventor-bold.woff") format("woff"); font-weight: 700; font-display: swap; }
     @font-face { font-family: "Heros Bistro"; src: url("async-bistro/fonts/heros-cn-bold.woff") format("woff"); font-weight: 700; font-display: swap; }
     @font-face { font-family: "Fira Bez"; src: url("web-bez-barier/fonts/fira-black.woff") format("woff"); font-weight: 900; font-display: swap; }
+    @font-face { font-family: "Crimson Zamek"; src: url("zamek-polyglot/fonts/crimson-bold.woff") format("woff"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "Comic Lovci"; src: url("lovci-bugu/fonts/comic-bold.woff") format("woff"); font-weight: 700; font-display: swap; }
     @font-face { font-family: "Cardo Galerie"; src: url("noc-v-galerii/fonts/cardo-regular.woff") format("woff"); font-weight: 400; font-display: swap; }
 
     :root { --bg: #111216; --ink: #f4f4f6; --muted: #a2a5b3; --line: #2a2c35; --mono: "Cascadia Code", Consolas, ui-monospace, monospace; }
@@ -63,6 +65,8 @@
     @media (max-width: 860px) { .grid, footer { grid-template-columns: 1fr; } }
     @media (max-width: 480px) { .g-code { display: none; } }
     @media (prefers-reduced-motion: reduce) { .game { transition: none; } }
+    .zamek { --g-bg: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(233, 180, 76, .18), transparent 70%), repeating-linear-gradient(0deg, transparent 0 30px, rgba(255,255,255,.03) 30px 32px), #13141f; --g-ink: #f4efe4; --g-ink2: #dcd4c3; --g-accent: #e9b44c; --g-accentink: #1a1306; --g-chip: rgba(0,0,0,.3); --g-font: "Crimson Zamek", Georgia, serif; --g-weight: 700; --g-size: 2.6rem; --g-code: #0d0e17; --g-codeink: #f6d38a; }
+    .lovci { --g-bg: repeating-linear-gradient(-45deg, rgba(255, 210, 63, .07) 0 18px, transparent 18px 36px), #0d1612; --g-ink: #eefaf0; --g-ink2: #cfe3d3; --g-accent: #c6f24e; --g-accentink: #10200a; --g-chip: rgba(0,0,0,.3); --g-font: "Comic Lovci", "Comic Sans MS", sans-serif; --g-weight: 700; --g-size: 2.4rem; --g-code: #08100c; --g-codeink: #c6f24e; }
   </style>
 </head>
 <body>
@@ -72,7 +76,7 @@
         <h1>Programovací hry</h1>
         <p>Hry, ve kterých se úkoly řeší psaním skutečného kódu. Každá úroveň začíná krátkým příběhem a lekcí s živým příkladem, který si můžeš hned vyzkoušet.</p>
       </div>
-      <div class="langs" aria-label="Jazyky"><span>JavaScript</span><span>CSS</span><span>Python</span><span>HTML</span></div>
+      <div class="langs" aria-label="Jazyky"><span>JavaScript</span><span>CSS</span><span>Python</span><span>HTML</span><span>PHP</span><span>Java</span></div>
     </header>
 
     <main class="grid" id="games"></main>
@@ -134,6 +138,18 @@
         title: 'Noc v galerii',
         desc: 'Z obrazů v galerii v noci zmizely barvy. Do rána je domaluješ v CSS podle katalogu: kruhy, přechody, stíny, otáčení, mřížka i ořez. Galerie tvé plátno porovná s předlohou pixel po pixelu.',
         code: '.slunce {\n  width: 140px;\n  height: 140px;\n  border-radius: 50%;\n}'
+      },
+      {
+        folder: 'zamek-polyglot', cls: 'zamek', meta: '10 zamčených dveří v 5 patrech', icon: '🏰', lang: 'HTML · CSS · Python · PHP · Java',
+        title: 'Zámek Polyglot',
+        desc: 'Noc v zámku, kde každé dveře hlídá kódový zámek. Skládáš rozsypané řádky kódu ve správném pořadí – a falešné dílky s chybou necháš ležet. Každé patro mluví jiným jazykem.',
+        code: 'for kniha in knihy:\n    print("Čtu:", kniha)'
+      },
+      {
+        folder: 'lovci-bugu', cls: 'lovci', meta: '10 zakázek · 30 bugů', icon: '🪲', lang: 'HTML · CSS · Python · PHP · Java',
+        title: 'Lovci bugů',
+        desc: 'Pracuješ v deratizační firmě Hmyz & syn. Zákazníkům se do kódu nastěhovali bugy: najdi řádek s chybou, přepiš ho správně a sbírej body, komba a hvězdy.',
+        code: '$pizza = "Margherita";\necho "Pizza: $pizza";'
       }
     ];
 

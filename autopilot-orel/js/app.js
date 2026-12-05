@@ -457,6 +457,7 @@
             <ul class="rules" aria-label="Pravidla letu">${rules.map(([i, t]) => `<li><span aria-hidden="true">${i}</span>${esc(t)}</li>`).join('')}</ul>
             <p class="bonus-line"><span class="bl-star" aria-hidden="true">★</span> <b>Bonus navíc:</b> ${md(l.bonus.text)}</p>
           </div>
+          ${window.Toolbox ? Toolbox.html({ python: l.solution }) : ''}
           <div class="brief-actions">
             <button class="btn small" id="briefBtn">📻 Briefing</button>
             <button class="btn small" id="lessonBtn" title="Nová věc z Pythonu na příkladu, který si můžeš hned spustit">📖 Lekce</button>

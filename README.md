@@ -1,11 +1,11 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="Programming Games: osm výukových her o programování" width="100%">
+<img src="docs/banner.png" alt="Programming Games: deset výukových her o programování" width="100%">
 
 # 🎮 Programming Games
 
-**Osm her, ve kterých se programovat učíš tím, že opravdu programuješ.**<br>
-Píšeš skutečné HTML, CSS, JavaScript a Python a hra ti hned ukáže, co tvůj kód udělal.
+**Deset her, ve kterých se programovat učíš tím, že opravdu programuješ.**<br>
+Píšeš, skládáš a opravuješ skutečné HTML, CSS, JavaScript, Python, PHP a Javu a hra ti hned ukáže, co tvůj kód udělal.
 
 [**▶ Hrát online**](https://rhazux.github.io/Programming-Games/) &nbsp;·&nbsp; [Hry](#hry) &nbsp;·&nbsp; [Jak se hraje](#jak-se-hraje) &nbsp;·&nbsp; [Měření pokroku](#mereni-pokroku) &nbsp;·&nbsp; [Jak to funguje](#jak-to-funguje) &nbsp;·&nbsp; [Spuštění](#spusteni)
 
@@ -13,7 +13,9 @@ Píšeš skutečné HTML, CSS, JavaScript a Python a hra ti hned ukáže, co tv�
 ![CSS](https://img.shields.io/badge/CSS-1572B6?style=flat-square&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Úrovně](https://img.shields.io/badge/%C3%BArovn%C3%AD-100-6f42c1?style=flat-square)
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Úrovně](https://img.shields.io/badge/%C3%BArovn%C3%AD-120-6f42c1?style=flat-square)
 ![Závislosti](https://img.shields.io/badge/z%C3%A1vislosti-0-2ea44f?style=flat-square)
 ![Jazyk](https://img.shields.io/badge/jazyk-%C4%8De%C5%A1tina-d7141a?style=flat-square)
 
@@ -23,12 +25,13 @@ Píšeš skutečné HTML, CSS, JavaScript a Python a hra ti hned ukáže, co tv�
 
 ## O projektu
 
-Programming Games je sada osmi výukových her, které vznikly jako projekt do předmětu **4ITE PHR – EduGame**. Každá hra učí jeden jazyk nebo jedno téma a každý úkol se řeší **psaním skutečného kódu**. Žádné přetahování bloků ani výběr z možností: napíšeš kód, spustíš ho a hra ti hned ukáže výsledek, pochválí, co se povedlo, a česky vysvětlí, co opravit.
+Programming Games je sada deseti výukových her, které vznikly jako projekt do předmětu **4ITE PHR – EduGame**. Osm her učí vždy jeden jazyk nebo jedno téma a úkoly se v nich řeší **psaním skutečného kódu**: napíšeš kód, spustíš ho a hra ti hned ukáže výsledek, pochválí, co se povedlo, a česky vysvětlí, co opravit. Dvě nejnovější hry procvičují pět jazyků najednou – v **Zámku Polyglot** skládáš rozsypaný kód, v **Lovcích bugů** hledáš a opravuješ chyby. U každé úrovně ve všech deseti hrách je karta **🧰 Co můžeš použít** se vším, co k jejímu splnění potřebuješ.
 
 | | |
 |---|---|
-| 🎮 **8 her, 100 úrovní** | Robot Bajt má 16 misí, ostatní hry po 12 úrovních. |
-| 🧠 **4 jazyky** | HTML, CSS, JavaScript a Python. Python běží přímo ve hře, nic se neinstaluje. |
+| 🎮 **10 her, 120 úrovní** | Robot Bajt má 16 misí, dalších sedm her po 12 úrovních, Zámek Polyglot 10 místností a Lovci bugů 10 zakázek se 30 bugy. |
+| 🧠 **6 jazyků** | HTML, CSS, JavaScript, Python, PHP a Java. Python běží přímo ve hře, nic se neinstaluje. |
+| 🧰 **Co můžeš použít** | U každé úrovně seznam vlastností, značek, funkcí a příkazů, které k řešení potřebuješ – s vysvětlením a příkladem zápisu. |
 | 📖 **Lekce ke každé úrovni** | Nová věc vysvětlená na živém příkladu, který si můžeš hned upravit a spustit. |
 | 📈 **Měřitelný pokrok** | Vstupní a výstupní test, normalizovaný zisk, tabulka dovedností a export výsledků. |
 | ♿ **Přístupnost** | Kontrast textu podle nejpřísnější normy WCAG AAA (7 : 1), ovládání klávesnicí, popisky pro čtečky, respekt k omezení pohybu. |
@@ -143,6 +146,32 @@ Jako noční restaurátor(ka) domaluješ do rána dvanáct obrazů podle katalog
 
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🏰 Zámek Polyglot
+<a href="zamek-polyglot/"><img src="zamek-polyglot/screenshots/skladani-python.png" alt="Zámek Polyglot: skládání kódu v Pythonu"></a>
+
+**HTML · CSS · Python · PHP · Java · 10 dveří v 5 patrech** · 🆕
+
+Noc v zámku, kde každé dveře hlídá kódový zámek. Rozsypané řádky kódu skládáš ve správném pořadí, v Pythonu i se správným odsazením. Falešné dílky s chybou (`=` místo `==`, chybějící `$` nebo `;`) do zámku nepatří. HTML a CSS se hned vykreslí v živém náhledu, Python, PHP a Java vypíšou výstup.
+
+[▶ Hrát](https://rhazux.github.io/Programming-Games/zamek-polyglot/) · [📘 Podrobnosti](zamek-polyglot/README.md)
+
+</td>
+<td width="50%" valign="top">
+
+### 🪲 Lovci bugů
+<a href="lovci-bugu/"><img src="lovci-bugu/screenshots/vyhubeno.png" alt="Lovci bugů: opravený řádek a vysvětlení chyby"></a>
+
+**HTML · CSS · Python · PHP · Java · 10 zakázek, 30 bugů** · 🆕
+
+Arkáda z deratizační firmy Hmyz &amp; syn. V kódu zákazníka najdi řádek s bugem, přepiš ho správně a sbírej body, komba a hvězdy za rychlost a přesnost. Po každém bugu hra ukáže, co bylo špatně, a rozdíl před a po.
+
+[▶ Hrát](https://rhazux.github.io/Programming-Games/lovci-bugu/) · [📘 Podrobnosti](lovci-bugu/README.md)
+
+</td>
+</tr>
 </table>
 
 <a name="jak-se-hraje"></a>
@@ -179,6 +208,7 @@ flowchart LR
 
 | Prvek | Co dělá |
 |---|---|
+| 🧰 **Co můžeš použít** | U každé úrovně karta s tím, co k řešení potřebuješ: CSS vlastnosti, HTML značky, funkce a klíčová slova – každá věc s krátkým vysvětlením a příkladem zápisu. U funkcí, které dává hra (třeba `kavovar()` v Async Bistru), to hra řekne. |
 | ⌨️ **Editor kódu** | Zvýraznění syntaxe, čísla řádků, automatické odsazení a vkládání hotových úryvků. |
 | 💬 **Chyby česky** | Číslo řádku, co se stalo, proč a jak to opravit, i návrh opravy překlepu („Nemyslel(a) jsi `krok()`?“). Kód ve vysvětleních je zvýrazněný. Po spuštění je výsledek vždy vidět celý. |
 | 💡 **Nápovědy** | Postupné nápovědy od jemného postrčení po skoro hotový kód, se zvýrazněným kódem. Vzorové řešení až nakonec. |
@@ -204,7 +234,7 @@ Každá hra měří, jestli se hráč opravdu něco naučil:
 
 ## ⚙️ Jak to funguje
 
-Hry jsou napsané v čistém HTML, CSS a JavaScriptu, bez frameworků, bez sestavování a bez jediné závislosti. Sdílejí společný základ: vzhled a rozvržení obrazovek (`css/base.css`), průvodce (`js/tour.js`) a lekce s živými příklady (`js/lesson.js`). Sedm her navíc sdílí sadu nástrojů pro kvíz, okna, zvuky a export (`js/kit.js`) a editor kódu (`js/editor.js`). Každá hra k tomu přidává vlastní herní engine:
+Hry jsou napsané v čistém HTML, CSS a JavaScriptu, bez frameworků, bez sestavování a bez jediné závislosti. Sdílejí společný základ: vzhled a rozvržení obrazovek (`css/base.css`), průvodce (`js/tour.js`) a lekce s živými příklady (`js/lesson.js`). Všechny hry sdílejí kartu „Co můžeš použít“ (`js/toolbox.js`), která z řešení úrovně vybere použité vlastnosti, značky a funkce a doplní k nim vysvětlení a příklad. Devět her navíc sdílí sadu nástrojů pro kvíz, okna, zvuky a export (`js/kit.js`) a editor kódu (`js/editor.js`). Každá hra k tomu přidává vlastní herní engine:
 
 | Hra | Srdce hry |
 |---|---|
@@ -216,6 +246,8 @@ Hry jsou napsané v čistém HTML, CSS a JavaScriptu, bez frameworků, bez sesta
 | 🍝 Async Bistro | Kuchyně s virtuálním časem: skutečné `Promise`, plánovač, který posouvá hodiny k další události, a záznam pro časovou osu. Pozná zapomenutý `await` i deadlock. |
 | ♿ Web bez bariér | Strom přístupnosti, simulace čtečky obrazovky, pořadí Tabu, měření kontrastu podle WCAG a přepínání `prefers-reduced-motion`. |
 | 🖼️ Noc v galerii | CSS hráče vykreslené přes SVG `foreignObject` na `<canvas>` a porovnané s katalogem pixel po pixelu, s režimem rozdílů a pipetou. |
+| 🏰 Zámek Polyglot | Parsonsovy hádanky: kontrola pořadí po blocích (deklarace v CSS smí být v libovolném pořadí), kontrola odsazení v Pythonu, automatické odsazení podle závorek a značek, falešné dílky s vysvětlením chyby a živý náhled HTML a CSS v `<iframe>`. |
+| 🪲 Lovci bugů | Hledání chybného řádku a jeho přepsání; oprava se porovnává bez ohledu na mezery (v Pythonu s ohledem na odsazení) proti seznamu správných variant. Body za rychlost, kombo za opravy bez omylu. |
 
 ## 📁 Struktura repozitáře
 
@@ -232,7 +264,9 @@ Programming-Games/
 ├── autopilot-orel/         🌕 Python a přistání na Měsíci
 ├── async-bistro/           🍝 asynchronní JavaScript
 ├── web-bez-barier/         ♿ přístupnost webu
-└── noc-v-galerii/          🖼️ CSS malování
+├── noc-v-galerii/          🖼️ CSS malování
+├── zamek-polyglot/         🏰 skládání kódu v 5 jazycích
+└── lovci-bugu/             🪲 hledání a oprava chyb v 5 jazycích
 ```
 
 Každá hra má stejnou vnitřní strukturu:
@@ -250,12 +284,11 @@ nazev-hry/
 
 ## 🆕 Poslední vylepšení
 
+- **Dvě nové hry pro pět jazyků.** 🏰 **Zámek Polyglot** (skládání kódu) a 🪲 **Lovci bugů** (hledání a oprava chyb) procvičují HTML, CSS, Python, PHP a Javu. Obě mají stejnou kostru jako ostatní hry – mapu, hvězdy, nápovědy, ukládání postupu a přizpůsobení mobilu – a každá vlastní příběh a mechaniku.
+- **🧰 Co můžeš použít u každé úrovně všech 10 her.** Karta ukáže, které vlastnosti, značky, funkce a příkazy k řešení potřebuješ (třeba `background-color`, `<label>`, `for`, `await`), co dělají a jak se zapisují. Řešení přitom neprozradí – příklady jsou obecné.
 - **Kontrast AAA ve všech hrách.** Tlumené texty, komentáře v kódu, čísla řádků, tlačítka i barevné štítky mají kontrast aspoň 7 : 1.
-- **Zvýrazněný kód všude, kde se o kódu mluví.** Úkoly, nápovědy, bonusy i chybové hlášky ukazují kód jako kód, ne jako obyčejný text.
-- **Konkrétnější vysvětlení chyb.** CSS Parkour u každého levelu řekne, proč Pixel neprošel a co zkontrolovat. Chyby Pythonu, JavaScriptu a letu Orla mají zvýrazněný kód a opravené překlepy.
-- **Úkol na prvním místě.** Operace Kobra a Web Studio ukazují úkol, požadavky a příklady nahoře, příběh je pod nimi. Robot Bajt má větší herní plochu a popsané ukazatele.
-- **Výsledek je vždy vidět.** Vysvětlení po spuštění se nezkracuje a obrazovka se k němu posune.
-- **Hry běží online** na [GitHub Pages](https://rhazux.github.io/Programming-Games/) a rozcestník ukazuje počet úrovní každé hry.
+- **Zvýrazněný kód všude, kde se o kódu mluví**, konkrétnější vysvětlení chyb a výsledek po spuštění vždy celý na očích.
+- **Hry běží online** na [GitHub Pages](https://rhazux.github.io/Programming-Games/).
 
 <a name="spusteni"></a>
 
@@ -269,7 +302,7 @@ Funguje v aktuálních verzích Chrome, Edge a Firefoxu, na počítači i na mob
 
 ## 🧪 Testy a kvalita
 
-Každá hra má vlastní automatické testy. Ověřují, že vzorové řešení každé úrovně projde, výchozí kód a typické chyby začátečníků neprojdou, chybové hlášky jsou srozumitelné a každá lekce je úplná, její příklad je platný kód a neprozradí řešení.
+Každá hra má vlastní automatické testy. Ověřují, že vzorové řešení každé úrovně projde (u nových her, že každá místnost a každý bug jsou úplné a oprava se liší od chyby), výchozí kód a typické chyby začátečníků neprojdou, chybové hlášky jsou srozumitelné a každá lekce je úplná, její příklad je platný kód a neprozradí řešení.
 
 | Hra | Spuštění | Kontrol |
 |---|---|---:|
@@ -281,7 +314,9 @@ Každá hra má vlastní automatické testy. Ověřují, že vzorové řešení 
 | 🍝 Async Bistro | otevři `async-bistro/tests/test.html` | 175 |
 | ♿ Web bez bariér | otevři `web-bez-barier/tests/test.html` | 260 |
 | 🖼️ Noc v galerii | otevři `noc-v-galerii/tests/test.html` | 311 |
-| **Celkem** | | **1 743** |
+| 🏰 Zámek Polyglot | otevři `zamek-polyglot/tests/test.html` | 158 |
+| 🪲 Lovci bugů | otevři `lovci-bugu/tests/test.html` | 205 |
+| **Celkem** | | **2 106** |
 
 Kontrast všech textů ve všech hrách byl ověřený pixelovým auditem podle nejpřísnější úrovně WCAG 2 **AAA**: běžný text má kontrast aspoň 7 : 1, velký text aspoň 4,5 : 1, včetně oken, lekcí, tlačítek a stavů po spuštění. Jedinou záměrnou výjimkou je ukázka špatného kontrastu „Aa“ v lekci o kontrastu ve hře Web bez bariér, která má hráči ukázat, jak nečitelný text vypadá. Hry jdou ovládat klávesnicí, mají viditelný fokus, popisky pro čtečky obrazovky a respektují nastavení omezeného pohybu.
 

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><title>Zámek Polyglot – testy</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;background:#13141f;color:#f4efe4;margin:2rem}.ok{color:#9fe0b0}.bad{color:#ffa69a}h1{margin-top:0}li{margin:.15rem 0}</style></head>
+<body><h1>Zámek Polyglot – kontrola místností</h1><p id="sum"></p><ul id="out"></ul>
+<script src="../js/toolbox.js"></script><script src="../js/levels.js"></script>
+<script>
+const out = [], t = (ok, msg) => out.push([ok, msg]);
+const langs = FLOORS.map(f => f.lang);
+ROOMS.forEach(r => {
+  const n = `Místnost ${r.id} (${r.lang})`;
+  t(langs.includes(r.lang) && FLOORS.find(f => f.id === r.floor).lang === r.lang, `${n}: jazyk odpovídá patru`);
+  t(r.lines.length >= 4, `${n}: aspoň 4 řádky k složení`);
+  t(r.decoys.length >= 1, `${n}: má falešný dílek`);
+  r.decoys.forEach(([d, why]) => { t(!r.lines.some(l => l[0] === d), `${n}: falešný dílek „${d}“ není mezi správnými`); t(why && why.length > 15, `${n}: falešný dílek má vysvětlení`); });
+  t(r.hints.length === 3, `${n}: 3 nápovědy`);
+  t(!!r.learn && !!r.task && !!r.story, `${n}: příběh, úkol a poučení`);
+  Object.entries(r.tools).forEach(([lang, keys]) => keys.forEach(k => t(!!(ToolboxDict[lang] || {})[k], `${n}: „Co můžeš použít“ zná ${lang} ${k}`)));
+  if (r.lang === 'python') t(r.lines.every(l => typeof l[1] === 'number'), `${n}: každý řádek Pythonu má odsazení`);
+  if (r.lang === 'python' || r.lang === 'php' || r.lang === 'java') t(!!r.out, `${n}: má očekávaný výstup`);
+  if (r.lang === 'java' || r.lang === 'php') { const c = r.lines.map(l => l[0]).join('\n'); t((c.match(/\{/g) || []).length === (c.match(/\}/g) || []).length, `${n}: složené závorky jsou spárované`); }
+  if (r.lang === 'css') { const c = r.lines.map(l => l[0]).join('\n'); t((c.match(/\{/g) || []).length === (c.match(/\}/g) || []).length, `${n}: CSS pravidla jsou uzavřená`); }
+});
+t(ROOMS.length === 10 && new Set(ROOMS.map(r => r.id)).size === 10, 'Hra má 10 různých místností');
+const bad = out.filter(o => !o[0]).length;
+document.getElementById('sum').innerHTML = `<b class="${bad ? 'bad' : 'ok'}">${out.length - bad}/${out.length} kontrol v pořádku</b>`;
+document.getElementById('out').innerHTML = out.map(([ok, m]) => `<li class="${ok ? 'ok' : 'bad'}">${ok ? '✔' : '✘'} ${m.replace(/</g, '&lt;')}</li>`).join('');
+window.__result = { total: out.length, failed: bad };
+</script></body></html>

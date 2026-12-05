@@ -495,6 +495,7 @@
         <section class="panel brief-strip" aria-label="Zadání">
           <div class="label-card"><b>${esc(l.artist)}</b><span><i>${esc(l.title)}</i>, ${l.year}</span><small>CSS na plátně, 400 × 300 px</small></div>
           <div class="bs-text"><p class="task">${md(l.task)}</p><p class="bonus-line"><span class="bl-star" aria-hidden="true">★</span> <b>Bonus navíc:</b> ${md(l.bonus.text)} <span class="bs-state" id="bonusState" aria-live="polite"></span></p></div>
+          ${window.Toolbox ? Toolbox.html({ css: l.solution }) : ''}
           <div class="brief-actions">
             <button class="btn small" id="briefBtn">💬 Briefing</button>
             <button class="btn small" id="lessonBtn" title="Nová technika s příkladem, který si můžeš hned vyzkoušet">📖 Lekce</button>
